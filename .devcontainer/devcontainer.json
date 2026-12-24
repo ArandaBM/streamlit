@@ -17,9 +17,9 @@
       ]
     }
   },
-  "updateContentCommand": "[ -f packages.txt ] && sudo apt update && sudo apt upgrade -y && sudo xargs apt install -y <packages.txt; [ -f requirements.txt ] && pip3 install --user -r requirements.txt; pip3 install --user streamlit; echo '✅ Packages installed and Requirements met'",
+  "postCreateCommand": "python -m pip install --user -r cohort-analysis/requirements.txt",
   "postAttachCommand": {
-    "server": "streamlit run cohort-analysis/app.py --server.enableCORS false --server.enableXsrfProtection false"
+    "server": "python -m streamlit run cohort-analysis/app.py --server.headless true"
   },
   "portsAttributes": {
     "8501": {

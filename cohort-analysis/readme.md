@@ -15,20 +15,22 @@ A Análise Cohort agrupa usuários que compartilham uma característica comum (p
 - **Informações Rápidas**: Métricas essenciais como total de usuários, período analisado e retenção média imediatamente disponíveis.
 
 ## 🛠️ Tecnologias Utilizadas
-- **Python**: Pandas, NumPy
+- **Python**: pandas
 - **Streamlit**: Interface gráfica interativa
 - **Plotly**: Visualização dinâmica e interativa de dados
 
 ## 🧑‍💻 Como utilizar?
-1. Clone ou baixe o repositório.
-2. Instale as dependências necessárias:
+
+Na raiz do repositório, com Python 3.11 ou superior:
+
 ```bash
-pip install streamlit pandas numpy plotly
+python -m pip install -r cohort-analysis/requirements.txt
+python -m streamlit run cohort-analysis/app.py
 ```
-3. Execute a aplicação localmente:
-```bash
-streamlit run app.py
-```
+
+O app começa com os dados de exemplo incluídos no repositório. Para usar seus dados, carregue um CSV UTF-8 com cabeçalho, separado por vírgulas, com uma coluna de ID e uma coluna de data do evento. Prefira datas no formato `AAAA-MM-DD` para evitar ambiguidade. Datas com fuso horário são convertidas para UTC.
+
+O mês 0 é o mês do primeiro evento de cada usuário dentro do intervalo selecionado. Ao segmentar, o primeiro evento é calculado por usuário e segmento. A retenção de cada mês é a proporção dos usuários da coorte que tiveram pelo menos um evento naquele mês. Meses observados sem eventos aparecem como zero. Meses posteriores ao fim do intervalo ficam em branco. A retenção média considera as células observadas a partir do mês 1, incluindo os zeros.
 
 ## 📌 Aplicações
 - Avaliação de campanhas de marketing
